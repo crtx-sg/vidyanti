@@ -1,0 +1,176 @@
+# Vidyanti Knowledge Base Configuration
+
+# Database Configuration
+database:
+  name: "vidyanti.db"
+  
+# ChromaDB Configuration
+chromadb:
+  storage_path: "./chroma_db"
+  
+# Available Embedding Models
+embedding_models:
+  all-MiniLM-L6-v2:
+    description: "Fast and efficient (384 dimensions)"
+    dimensions: 384
+    performance: "fast"
+    multilingual: false
+  all-mpnet-base-v2:
+    description: "High quality (768 dimensions)"
+    dimensions: 768
+    performance: "balanced"
+    multilingual: false
+  paraphrase-multilingual-MiniLM-L12-v2:
+    description: "Multilingual support (384 dimensions)"
+    dimensions: 384
+    performance: "fast"
+    multilingual: true
+  sentence-transformers/all-distilroberta-v1:
+    description: "Fast RoBERTa-based (768 dimensions)"
+    dimensions: 768
+    performance: "fast"
+    multilingual: false
+  sentence-transformers/paraphrase-albert-small-v2:
+    description: "Lightweight (768 dimensions)"
+    dimensions: 768
+    performance: "fast"
+    multilingual: false
+  intfloat/e5-small-v2:
+    description: "E5 small model (384 dimensions)"
+    dimensions: 384
+    performance: "fast"
+    multilingual: true
+  intfloat/e5-base-v2:
+    description: "E5 base model (768 dimensions)"
+    dimensions: 768
+    performance: "balanced"
+    multilingual: true
+  BAAI/bge-small-en-v1.5:
+    description: "BGE small English (384 dimensions)"
+    dimensions: 384
+    performance: "fast"
+    multilingual: false
+
+# Search Algorithms
+search_algorithms:
+  similarity:
+    name: "Cosine Similarity"
+    description: "Standard semantic similarity search"
+    supports_filtering: true
+  hybrid:
+    name: "Hybrid Search"
+    description: "Combines semantic and keyword search"
+    supports_filtering: true
+  keyword:
+    name: "Keyword Search"
+    description: "Traditional keyword-based search"
+    supports_filtering: false
+  mmr:
+    name: "Maximal Marginal Relevance"
+    description: "Diverse results with reduced redundancy"
+    supports_filtering: true
+
+# Default Configuration Values
+defaults:
+  embedding_model: "all-MiniLM-L6-v2"
+  search_algorithm: "similarity"
+  chunk_size: 1000
+  chunk_overlap: 200
+  max_results: 5
+  similarity_threshold: 0.7
+  max_keywords: 15
+  
+# Chunking Configuration
+chunking:
+  min_chunk_size: 100
+  max_chunk_size: 5000
+  min_overlap: 0
+  max_overlap: 500
+  sentence_endings: ['.', '!', '?', '।', '｡']  # Various language sentence endings
+
+# Keyword Extraction
+keyword_extraction:
+  max_keywords: 15
+  min_keyword_length: 3
+  stop_words:
+    english: ['the', 'a', 'an', 'and', 'or', 'but', 'in', 'on', 'at', 'to', 'for', 'of', 'with', 'by', 
+             'is', 'are', 'was', 'were', 'be', 'been', 'have', 'has', 'had', 'do', 'does', 'did', 
+             'will', 'would', 'could', 'should', 'may', 'might', 'can', 'this', 'that', 'these', 'those']
+
+# Default Tags with Colors
+default_tags:
+  - name: "mathematics"
+    color: "#3b82f6"
+    category: "subject"
+  - name: "science"
+    color: "#10b981"
+    category: "subject"
+  - name: "history"
+    color: "#f59e0b"
+    category: "subject"
+  - name: "literature"
+    color: "#8b5cf6"
+    category: "subject"
+  - name: "physics"
+    color: "#ef4444"
+    category: "subject"
+  - name: "chemistry"
+    color: "#06b6d4"
+    category: "subject"
+  - name: "biology"
+    color: "#84cc16"
+    category: "subject"
+  - name: "geography"
+    color: "#f97316"
+    category: "subject"
+  - name: "economics"
+    color: "#ec4899"
+    category: "subject"
+  - name: "general"
+    color: "#6b7280"
+    category: "general"
+  - name: "important"
+    color: "#dc2626"
+    category: "priority"
+  - name: "review"
+    color: "#7c2d12"
+    category: "priority"
+  - name: "exam"
+    color: "#9333ea"
+    category: "type"
+  - name: "reference"
+    color: "#059669"
+    category: "type"
+
+# UI Configuration
+ui:
+  items_per_page: 10
+  max_preview_length: 500
+  tag_colors:
+    - "#3b82f6"  # Blue
+    - "#10b981"  # Green
+    - "#f59e0b"  # Yellow
+    - "#8b5cf6"  # Purple
+    - "#ef4444"  # Red
+    - "#06b6d4"  # Cyan
+    - "#84cc16"  # Lime
+    - "#f97316"  # Orange
+    - "#ec4899"  # Pink
+    - "#6b7280"  # Gray
+
+# Performance Settings
+performance:
+  batch_size: 100
+  max_concurrent_requests: 5
+  timeout_seconds: 30
+  cache_embeddings: true
+  cache_duration_hours: 24
+
+# Validation Rules
+validation:
+  max_file_size_mb: 50
+  allowed_file_types: ["pdf", "txt", "docx", "html"]
+  max_collection_name_length: 50
+  max_tag_name_length: 30
+  max_keyword_length: 50
+  max_description_length: 500

@@ -1,0 +1,14 @@
+streamlit
+streamlit-ace
+streamlit-authenticator
+pandas
+pypdf
+sentence-transformers
+chromadb
+bcrypt
+pyyaml
+markdown
+html2text
+requests
+numpy
+weasyprint
